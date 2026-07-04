@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package errors.v1;
+
+option go_package = "github.com/iostate/grpc-shared-errors/gen/go/errors/v1;errorsv1";
+
+// ErrorCode is the single source of truth for machine-readable error codes.
+// Generated Go and TypeScript enums stay in sync from this file.
+enum ErrorCode {
+  ERROR_CODE_UNSPECIFIED = 0;
+
+  // Common
+  INVALID_REQUEST_BODY = 1;
+  UNAUTHORIZED = 2;
+  INTERNAL_SERVER_ERROR = 3;
+  INVALID_ID = 4;
+
+  // User
+  USER_NOT_FOUND = 10;
+  INVALID_EMAIL_OR_PASSWORD = 11;
+}
+
+// AppError is packed into gRPC status details so clients can read code + message.
+message AppError {
+  ErrorCode code = 1;
+  string message = 2;
+  map<string, string> metadata = 3;
+}
